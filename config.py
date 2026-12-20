@@ -1,7 +1,7 @@
 """
 config.py
 ---------
-Lädt und speichert Einstellungen (Ordnerpfade, Theme, Dateiverhalten) in JSON.
+Lädt und speichert Einstellungen (Ordnerpfade, Theme, Profile, Splash, Fenster) in JSON.
 """
 
 import json
@@ -30,6 +30,12 @@ def default_config() -> dict:
         "shaderpacks_folder": str(mc_folder / "shaderpacks"),
         "appearance_mode": "dark",
         "color_theme": "purple",
+        "language": "de",
+        "splash_mode": "random",
+        "active_version": "",
+        "active_profile": "",
+        "window_geometry": "830x700",
+        "auto_check_updates": True,
         "overwrite_on_duplicate": True,
         "move_files": False,
     }

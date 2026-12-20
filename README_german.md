@@ -1,8 +1,8 @@
-\# ⛏ MC Mod \& Pack Manager (v6.0)
+\# ⛏ MC Mod \& Pack Manager (v7.2)
 
 
 
-Ein moderner, schlanker Dark-Mode-Manager für \*\*Minecraft Mods, Resourcepacks und Shaderpacks\*\* unter Windows, macOS und Linux – gebaut mit Python \& CustomTkinter.
+Ein moderner, schlanker Manager für \*\*Minecraft Mods, Resourcepacks und Shaderpacks\*\* unter Windows, macOS und Linux — entwickelt mit Python \& CustomTkinter.
 
 
 
@@ -14,23 +14,23 @@ Ein moderner, schlanker Dark-Mode-Manager für \*\*Minecraft Mods, Resourcepacks
 
 
 
-\* \*\*Drag \& Drop + Datei-Dialog:\*\* Ziehe `.jar`- oder `.zip`-Dateien einfach ins Fenster (oder klicke auf die Dropzone) – `.jar`-Dateien wechseln automatisch in den \*\*Mods\*\*-Tab.
+\* \*\*Drag \& Drop + Dateiauswahl:\*\* Ziehe `.jar`- oder `.zip`-Dateien einfach ins Fenster (oder klicke auf die Dropzone) — bei `.jar`-Dateien wechselt die App automatisch in den \*\*Mods\*\*-Tab.
 
-\* \*\*Echte Mod-Metadaten \& Icons:\*\* Liest automatisch `fabric.mod.json` und `quilt.mod.json` aus, um den offiziellen Mod-Namen, die Version, die Beschreibung und das eingebettete Mod-Icon anzuzeigen.
+\* \*\*Modrinth Ein-Klick-Updates (SHA-1):\*\* Prüft deine aktiven Mods per SHA-1-Hash direkt über die Modrinth-API auf neuere Versionen für deine erkannte Minecraft-Version und aktualisiert sie einzeln oder alle auf einmal.
 
-\* \*\*Abhängigkeits-Check (`depends`):\*\* Warnt dich automatisch mit einem gelben Rahmen (`⚠ Fehlt oder deaktiviert`), falls einer aktiven Mod eine benötigte Basis-Mod (z. B. `fabric-api`) fehlt.
+\* \*\*Echte Metadaten \& Icons (Mods \& Resourcepacks):\*\* Liest `fabric.mod.json`, `quilt.mod.json` sowie `pack.png` aus Resourcepack-`.zip`-Dateien aus, um Namen, Versionen, Beschreibungen und Icons anzuzeigen.
 
-\* \*\*Ein-Klick-Aktivieren / Deaktivieren \& Master-Schalter:\*\* Schalte einzelne Dateien per Switch (`An`/`Aus` über `.disabled`) oder alle Dateien eines Ordners gleichzeitig mit \*\*Alle An / Alle Aus\*\* um.
+\* \*\*Abhängigkeits-, Library- \& Duplikat-Check:\*\* Warnt dich (`⚠ Fehlt oder deaktiviert` / `⚠ Duplikat`), wenn eine benötigte Mod fehlt oder doppelt vorhanden ist, und fragt nach, bevor eine benötigte Library deaktiviert oder gelöscht wird.
 
-\* \*\*Automatischer Minecraft-Versions-Switcher:\*\* Erkennt die aktive MC-Version anhand der Mod-Dateinamen sowie alle `mods\_<version>`-Ordner (z. B. `mods\_1.21.11`) und tauscht das aktive `mods`-Verzeichnis sicher per Klick aus.
+\* \*\*Sicherer Papierkorb \& Rückgängig (`↩`):\*\* Gelöschte Dateien landen in einem versteckten `.trash`-Ordner statt endgültig gelöscht zu werden — inklusive \*\*Rückgängig\*\*-Button in der unteren Leiste.
 
-\* \*\*Direkter Modrinth-Zugang:\*\* Öffnet Modrinth im Standardbrowser direkt in der passenden Kategorie und vorgefiltert auf deine erkannte Minecraft-Version.
+\* \*\*2-Stufen Versions- \& Profil-Switcher (`+ Neu`):\*\* Verwalte sowohl Hauptversionen (`mods\_<version>`) als auch mehrere Mod-Profile pro Version (`mods\_<version>\_<nr>`, z. B. `mods\_1.21.11\_2`) inklusive automatischem Slot-Tausch, Rollback-Schutz und Prüfung, ob Minecraft (`javaw.exe`) noch läuft.
 
-\* \*\*Custom Splash-Screen \& App-Icon:\*\* Wählt bei jedem Start zufällig ein Bild aus dem `assets/`-Ordner als Splash-Screen aus und setzt automatisch ein eigenes Fenster- und Taskleisten-Icon.
+\* \*\*Suche, Filter, Shortcuts \& Modlist-Export:\*\* Filtere nach Status (`Alle`, `An`, `Aus`, `Neueste`), springe mit `Strg+F` direkt in die Suche oder kopiere mit \*\*📋 Liste\*\* deine aktive Modlist in die Zwischenablage.
 
-\* \*\*Live-Farbthemen \& Zweisprachig (DE / EN):\*\* Wechsle direkt in den Einstellungen ohne Neustart zwischen 5 Akzentfarben (`purple`, `green`, `red`, `blue`, `dark-blue`) sowie zwischen \*\*Deutsch\*\* und \*\*Englisch\*\*.
+\* \*\*Dark \& Light Mode + 7 Farbthemen:\*\* Wechsle live ohne Neustart zwischen \*\*Dark\*\* und \*\*Light\*\* Mode, 7 Akzentfarben (`purple`, `green`, `red`, `pink`, `white`, `blue`, `dark-blue`) sowie \*\*Deutsch\*\* und \*\*Englisch\*\*.
 
-\* \*\*Kopieren oder Verschieben:\*\* Wähle in den Einstellungen, ob Dateien kopiert oder direkt aus dem Downloads-Ordner verschoben werden sollen.
+\* \*\*Ausklappbare Erweiterte Einstellungen \& Splash-Screen:\*\* Hält das Einstellungsmenü übersichtlich und lässt dich zwischen zufälligem oder festem Startbild aus `assets/` wählen.
 
 
 
@@ -42,7 +42,7 @@ Ein moderner, schlanker Dark-Mode-Manager für \*\*Minecraft Mods, Resourcepacks
 
 
 
-1\. \*\*Python 3.10+\*\* installieren (bei Windows-Installation den Haken bei \*Add Python to PATH\* setzen).
+1\. \*\*Python 3.10+ installieren\*\* (unter Windows bei der Installation unbedingt \*Add Python to PATH\* anhaken).
 
 2\. Abhängigkeiten installieren:
 
@@ -54,7 +54,9 @@ Ein moderner, schlanker Dark-Mode-Manager für \*\*Minecraft Mods, Resourcepacks
 
 3\. Programm starten:
 
-&#x20;  \* \*\*Windows (ohne Konsolenfenster):\*\* Doppelklick auf `main.pyw`
+&#x20;  \* \*\*Windows (ohne Installation):\*\* Einfach die fertige `MC Mod \& Pack Manager.exe` aus den GitHub-Releases starten.
+
+&#x20;  \* \*\*Windows (Quellcode):\*\* Doppelklick auf `main.pyw`
 
 &#x20;  \* \*\*Terminal / macOS / Linux:\*\*
 
@@ -82,7 +84,7 @@ MC-Mod-Pack-Manager/
 
 ├── config.py            # Laden \& Speichern der Einstellungen (\~/.mc\_mod\_manager/config.json)
 
-├── main.pyw             # Hauptanwendung \& Benutzeroberfläche
+├── main.pyw             # Hauptprogramm \& Benutzeroberfläche
 
 ├── requirements.txt     # Benötigte Python-Pakete
 
